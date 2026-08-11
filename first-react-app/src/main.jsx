@@ -1,13 +1,15 @@
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import { BrowserRouter } from "react-router";
-import App4 from "./App4";
+import AppRouter from "./app-router";
+// import AppUsers from "./app-users";
 
 createRoot(document.getElementById("root")).render(
-    <BrowserRouter>
+    <>
         {/* <App /> */}
         {/* <App2 /> */}
         {/* <App3 /> */}
-        <App4 />
-    </BrowserRouter>,
+        {/* <App4 /> */}
+        {/* <AppUsers /> */}
+        <AppRouter />
+    </>,
 );
