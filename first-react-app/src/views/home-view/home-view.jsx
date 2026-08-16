@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import CounterStore from "../../components/counter-store";
 
 export default function HomeView() {
     return (
@@ -7,6 +8,7 @@ export default function HomeView() {
             <Link to="/post-list" className="text-blue-600">
                 Posts
             </Link>
+            <CounterStore />
         </div>
     );
 }

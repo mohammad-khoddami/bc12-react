@@ -5,23 +5,29 @@ import SinglePostView from "./views/post-view/single-post-view";
 import NotFoundView from "./views/404/not-found-view";
 import DefaultPostView from "./views/post-view/default-post-view";
 import MainLayout from "./layouts/main-layout";
+import ThemeContext from "./context/theme-context";
+import { useState } from "react";
 
 export default function AppRouter() {
+    const [theme, setTheme] = useState("light");
+
     return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<MainLayout />}>
-                    <Route index element={<HomeView />} />
-                    <Route path="/post-list" element={<PostListView />}>
-                        <Route index element={<DefaultPostView />} />
-                        <Route
-                            path="/post-list/:id"
-                            element={<SinglePostView />}
-                        />
+        <ThemeContext.Provider value={{ theme, setTheme }}>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<MainLayout />}>
+                        <Route index element={<HomeView />} />
+                        <Route path="/post-list" element={<PostListView />}>
+                            <Route index element={<DefaultPostView />} />
+                            <Route
+                                path="/post-list/:id"
+                                element={<SinglePostView />}
+                            />
+                        </Route>
+                        <Route path="*" element={<NotFoundView />} />
                     </Route>
-                    <Route path="*" element={<NotFoundView />} />
-                </Route>
-            </Routes>
-        </BrowserRouter>
+                </Routes>
+            </BrowserRouter>
+        </ThemeContext.Provider>
     );
 }

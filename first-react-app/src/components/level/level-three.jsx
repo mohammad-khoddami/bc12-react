@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import ThemeContext from "../../context/theme";
+import ThemeContext from "../../context/theme-context";
 import UserContext from "../../context/user-context";
 
 export default function LevelThree() {
