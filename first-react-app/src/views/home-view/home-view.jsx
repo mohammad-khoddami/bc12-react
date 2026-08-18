@@ -1,5 +1,9 @@
 import { Link } from "react-router";
 import CounterStore from "../../components/counter-store";
+import CounterState from "../../components/counter-state";
+import RefExample from "../../components/built-in-hooks/ref-example";
+import MemoExample from "../../components/built-in-hooks/memo-example";
+import CallbackExample from "../../components/built-in-hooks/callback-example";
 
 export default function HomeView() {
     return (
@@ -8,7 +12,11 @@ export default function HomeView() {
             <Link to="/post-list" className="text-blue-600">
                 Posts
             </Link>
-            <CounterStore />
+            {/* <CounterStore /> */}
+            {/* <CounterState /> */}
+            {/* <RefExample /> */}
+            {/* <MemoExample /> */}
+            <CallbackExample />
         </div>
     );
 }
