@@ -38,6 +38,16 @@ export default function MainLayout() {
                     >
                         Posts
                     </NavLink>
+                    <NavLink
+                        to="/products"
+                        className={({ isActive }) =>
+                            isActive
+                                ? "text-2xl underline font-bold"
+                                : "text-2xl hover:underline"
+                        }
+                    >
+                        Products
+                    </NavLink>
                 </nav>
                 <div className="flex gap-4 items-center">
                     {postList.length > 0 && (

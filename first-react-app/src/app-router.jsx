@@ -7,6 +7,7 @@ import DefaultPostView from "./views/post-view/default-post-view";
 import MainLayout from "./layouts/main-layout";
 import ThemeContext from "./context/theme-context";
 import { useState } from "react";
+import ProductListView from "./views/products/product-list-view";
 
 export default function AppRouter() {
     const [theme, setTheme] = useState("light");
@@ -24,6 +25,8 @@ export default function AppRouter() {
                                 element={<SinglePostView />}
                             />
                         </Route>
+                        <Route path="/products" element={<ProductListView />} />
+
                         <Route path="*" element={<NotFoundView />} />
                     </Route>
                 </Routes>
