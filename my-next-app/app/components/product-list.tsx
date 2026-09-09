@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Product } from "../lib/getProduct";
+import Link from "next/link";
 
 export default function ProductList({ products }: { products: Product[] }) {
     const [isLike, setIsLike] = useState(false);
@@ -9,7 +10,7 @@ export default function ProductList({ products }: { products: Product[] }) {
         <div>
             {products.map((product) => (
                 <div key={product.id} className="flex gap-5">
-                    <p>{product.title}</p>
+                    <Link href={`product/${product.id}`}>{product.title}</Link>
                     <button
                         onClick={() => setIsLike(!isLike)}
                         className={`border rounded-sm ${isLike && "bg-red-500"}`}
